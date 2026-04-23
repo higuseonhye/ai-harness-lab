@@ -1,0 +1,7 @@
+models:
+  - gpt-4
+  - claude
+
+inputs:
+  - "What is AI?"
+  - "Explain LLM simply"

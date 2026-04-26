@@ -9,7 +9,7 @@ from typing import Any, Dict, List, Tuple
 import yaml
 
 from evaluator import Evaluator
-from model import Model
+from model import get_model
 from utils import aggregate_scores
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -29,7 +29,7 @@ def run_experiment(config_path: Path | None = None) -> Dict[str, Any]:
     score_rows: List[Dict[str, float]] = []
 
     for model_name in models:
-        model = Model(model_name)
+        model = get_model(model_name)
         for prompt in inputs:
             response = model.generate(prompt)
             scores = evaluator.score(prompt, response, model_name)
